@@ -1,0 +1,25 @@
+PROJETO 80 — INSTALÁVEL NO ANDROID (PWA)
+
+IMPORTANTE: este pacote não é um APK. É um app web instalável que funciona offline após a primeira visita online.
+
+TESTAR NO COMPUTADOR:
+1. Extraia o ZIP.
+2. Para testar rapidamente, abra index.html no Chrome. A instalação PWA/offline gerenciada só funciona ao servir o site por HTTPS ou localhost.
+
+INSTALAR NO POCO X6 PRO SEM PAGAR:
+1. Publique os cinco arquivos (index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png) em uma hospedagem estática gratuita HTTPS, como GitHub Pages.
+2. Abra o endereço HTTPS publicado no Chrome do Android com internet.
+3. No menu de três pontos, escolha "Instalar aplicativo" ou "Adicionar à tela inicial".
+4. Abra pelo ícone Projeto 80. Depois do primeiro carregamento, o app funciona offline.
+
+BACKUP DE DADOS:
+- Os dados ficam no navegador/aparelho, não em um servidor.
+- Em Ajustes > 1. Baixar backup JSON: salve seu histórico em local seguro.
+- No novo aplicativo, vá a Ajustes > 2. Restaurar um backup, selecione o JSON e confirme a substituição.
+- NÃO apague o backup antigo nem limpe os dados do Chrome antes de confirmar a restauração.
+- Arquivos abertos diretamente pelo Windows no endereço file:// não compartilham obrigatoriamente o histórico com o app HTTPS; use backup para transferir.
+
+OBSERVAÇÕES:
+- Atualizações do código exigem substituir os arquivos do site publicado, mantendo a origem HTTPS.
+- O repositório gratuito do GitHub Pages é público. O código inclui um perfil de exemplo e rotinas, mas o histórico real de pesagens e treinos não é publicado: fica no aparelho.
+- A programação dos suplementos exige confirmação manual das doses. Nenhuma compra é feita automaticamente.

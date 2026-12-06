@@ -1,0 +1,378 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090c17"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Projeto 80</title><style>
+:root{color-scheme:dark;--bg:#101719;--panel:#192326;--stroke:#304044;--ink:#f0f6f2;--muted:#9dafb0;--green:#abf552;--danger:#ffc38c}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Arial;color:var(--ink);padding-bottom:78px}header{padding:23px 18px 13px;max-width:780px;margin:auto}h1{margin:0;font-size:25px;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:12px 0 8px}small,.muted{color:var(--muted)}main{padding:0 14px;max-width:780px;margin:auto}.card{background:var(--panel);border:1px solid var(--stroke);border-radius:17px;margin:12px 0;padding:16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#222f2e;border-radius:13px;padding:13px}.stat b{font-size:24px;color:var(--green);display:block}input,select,textarea,button{font:inherit}input,textarea,select{width:100%;background:#10191b;color:var(--ink);border:1px solid #435356;border-radius:10px;padding:11px;margin:5px 0 9px}button{background:var(--green);color:#14220b;border:none;border-radius:10px;padding:10px 13px;font-weight:750;cursor:pointer}button.secondary{background:#304044;color:var(--ink)}button.ghost{background:transparent;border:1px solid var(--stroke);color:var(--ink)}button:disabled{opacity:.45}label{font-size:13px;color:#bdcccb}.flex{display:flex;gap:9px;align-items:center;justify-content:space-between}.stack{display:grid;gap:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #344144;padding:10px 0}.row:last-child{border:0}.row .caption{display:block;font-size:12px;color:var(--muted)}.tabs{position:fixed;bottom:0;left:0;right:0;background:#111c1d;border-top:1px solid var(--stroke);display:flex;justify-content:center;z-index:2;padding-bottom:env(safe-area-inset-bottom)}.tabs button{flex:1;max-width:145px;border-radius:0;background:none;color:#a8b4b4;padding:12px 2px;font-size:11px}.tabs button.active{color:var(--green);border-top:2px solid var(--green)}.pill{padding:5px 8px;border-radius:20px;background:#2a3a34;color:var(--green);font-size:12px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.days button{font-size:11px;padding:11px 0;background:#2d3a3b;color:var(--ink)}.days button.active{background:var(--green);color:#14220b}.two{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.hint{border-left:3px solid var(--green);padding:9px 12px;background:#25322c;color:#c9e1cb;border-radius:4px;font-size:13px}.warn{border-left-color:var(--danger)}.sub{font-size:12px;color:var(--muted)}.checks{width:21px;height:21px;accent-color:#abf552;flex:none}.bar{height:8px;background:#33423d;border-radius:8px;overflow:hidden}.bar>div{height:100%;background:var(--green)}#toast{position:fixed;bottom:78px;background:#32443a;color:white;border-radius:12px;padding:10px 14px;left:50%;transform:translateX(-50%);display:none;white-space:nowrap;z-index:4}@media(min-width:550px){.grid{grid-template-columns:repeat(4,1fr)}}
+.exercise{padding:14px 0;border-bottom:1px solid var(--stroke)}.exercise h3{margin-top:3px}.exercise .hint{margin:10px 0}.series-row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #344144}.series-row label{flex:1;min-width:0;font-size:11px}.series-row label input{margin:2px 0;padding:9px 5px}.series-row button{font-size:12px;padding:10px 8px}@media(max-width:390px){.series-row{flex-wrap:wrap}.series-row button{min-width:75px}}
+
+/* V8: linhas compactas e sem sobreposicao */
+.series-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(80px,1fr) minmax(85px,1fr) 83px;gap:9px;align-items:end;padding:11px 0;min-width:0}
+.series-row .series-title{min-width:0;align-self:center;display:grid;gap:2px}
+.series-row .series-title b{font-size:14px}
+.series-row .series-title .caption{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.series-row label{min-width:0;font-size:11px;display:block}
+.series-row label input{width:100%;min-width:0;margin:4px 0 0;padding:10px 8px;font-size:14px}
+.series-row button{font-size:12px;padding:11px 5px;white-space:nowrap;min-width:0;margin:0}
+.exercise{overflow:hidden}.exercise .sub{line-height:1.5}.exercise details{margin:10px 0}
+@media(max-width:540px){.series-row{grid-template-columns: 1fr 1fr 1fr;gap:8px}.series-row .series-title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}.series-row button{grid-column:3}.series-row label{grid-row:auto}.series-row button{align-self:end}.series-row .series-title .caption{max-width:62%;text-align:right}}
+@media(max-width:380px){.series-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.series-row .series-title{grid-column:1/-1}.series-row button{grid-column:1/-1}.series-row label{min-width:0}}
+
+/* Projeto 80 V10 — visual atlético premium, responsivo e sem dependências */
+:root{--bg:#090d10;--panel:#141b20;--stroke:#29353a;--ink:#f4f8f5;--muted:#98aba9;--green:#b7ff57;--danger:#ffbd8a;--shadow:0 14px 42px #0005}
+html{scroll-behavior:smooth}body{background:radial-gradient(ellipse 80% 28% at 50% -3%,#21482a 0%,transparent 78%),linear-gradient(180deg,#0b1416,#090d10 70%);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100svh;padding-bottom:94px}
+header{max-width:960px;padding:26px 20px 20px}header small{font-weight:800;letter-spacing:2px;font-size:10px;color:#b7ff57}header h1{font-size:clamp(26px,4.6vw,38px);letter-spacing:-1.4px;font-weight:850;margin-top:5px}main{max-width:960px;padding:0 18px}.pill{background:#233c26;border:1px solid #476c36;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:1.2px;box-shadow:inset 0 0 17px #b7ff570b}
+.card{border:1px solid #26363a;background:linear-gradient(145deg,#192428,#11191d);border-radius:22px;padding:22px;margin:16px 0;box-shadow:var(--shadow)}.card h2{font-size:17px;letter-spacing:-.3px;font-weight:800;margin-bottom:15px}
+.stat{background:linear-gradient(155deg,#26352c,#1b2929);border:1px solid #384a40;border-radius:17px;padding:15px}.stat b{color:#b7ff57;font-size:clamp(23px,3.2vw,33px);letter-spacing:-1.2px}.stat small{font-size:11px;font-weight:650}.grid{gap:12px}
+button{background:linear-gradient(135deg,#c5ff74,#a3ef49);color:#18280c;border-radius:12px;padding:12px 16px;box-shadow:0 2px 12px #b7ff5714;transition:filter .15s,transform .12s}button:hover{filter:brightness(1.07)}button:active{transform:scale(.986)}button.secondary{background:#2a383e;color:#e8f1ed;box-shadow:none}.days{gap:7px}.days button{background:#233136;border:1px solid #34464b;border-radius:13px;line-height:1.65;font-weight:750;padding:10px 0}.days button.active{background:#b7ff57;color:#14250c;border-color:#b7ff57}
+input,select,textarea{background:#0e171c;border:1px solid #35484d;border-radius:12px;padding:12px;margin-bottom:11px;outline:none}input:focus,textarea:focus,select:focus{border-color:#b7ff57;box-shadow:0 0 0 2px #b7ff5724}label{color:#bbcecb;font-weight:550}.sub{font-size:12px;line-height:1.65}.row{border-color:#29383c}
+.tabs{background:#0f181beb;backdrop-filter:blur(18px);border-top:1px solid #2b3b3d;padding:5px 8px max(5px,env(safe-area-inset-bottom));box-shadow:0 -12px 30px #0004}.tabs button{max-width:164px;padding:10px 2px 11px;border-radius:12px;font-weight:650;transition:.15s}.tabs button.active{background:#24382b;color:#caff85;border-top:none}.tabs button div{font-size:21px!important;margin-bottom:3px}
+.hint{border-radius:11px;background:#223429;border-color:#b7ff57;padding:12px 14px}.exercise{background:#111b1f;border:1px solid #2b3b40;border-radius:17px;padding:15px;margin:12px 0 17px;overflow:hidden}.exercise h3{font-size:16px;letter-spacing:-.2px}.exercise summary{cursor:pointer;color:#c7f2a4;font-weight:700;font-size:13px}.exercise details[open]{background:#1a282b;padding:10px;border-radius:10px}.series-row{grid-template-columns:minmax(88px,1.1fr) minmax(80px,1fr) minmax(85px,1fr) 76px;gap:10px;border-color:#2d3a3e}.series-row input{background:#0b151a}.series-row button{font-weight:800}.series-title b{font-size:13px}.bar{height:11px;border-radius:50px;background:#2b3d3f}.bar>div{border-radius:50px;background:linear-gradient(90deg,#84d94c,#dbff86)}
+.hero{background:radial-gradient(ellipse at 90% 15%,#3b593c 0%,transparent 48%),linear-gradient(135deg,#1b3528,#112024 80%);border-color:#3a5948;position:relative;overflow:hidden}.hero:after{content:'80';position:absolute;right:-12px;top:-38px;color:#c6ff6810;font-size:190px;font-weight:950;pointer-events:none;letter-spacing:-25px}.hero>*{position:relative;z-index:1}.hero-kicker{font-size:11px;color:#b9eaa6;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero-title{font-size:clamp(27px,5vw,40px);font-weight:900;letter-spacing:-1.5px;margin:9px 0 12px;line-height:1.08}.hero-sub{font-size:13px;color:#c9d9d2;max-width:570px;line-height:1.6}.hero-micro{display:flex;gap:11px;align-items:center;margin:18px 0 8px;font-size:12px;color:#d1e1d5}.hero-micro strong{color:#c9ff7f}.quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.quick-actions button{flex:1;min-width:135px}.section-tag{display:inline-flex;gap:7px;align-items:center;background:#243b2d;color:#bdff80;border-radius:99px;padding:7px 10px;font-size:10px;font-weight:750;letter-spacing:.7px}
+.motivational{margin-top:12px;background:#101e20;border:1px solid #36514b;color:#cbebd0;border-radius:13px;padding:13px 15px;font-size:13px;line-height:1.5}
+@media(max-width:600px){header{padding:19px 15px 12px}main{padding:0 11px}.card{padding:15px;border-radius:18px}.stat{padding:12px}.stat b{font-size:23px}.series-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 75px;gap:7px}.series-row .series-title{grid-column:1/-1}.series-row button{grid-column:3}.series-row label{min-width:0}.days{gap:4px}.days button{font-size:10px}.tabs button{font-size:10px}.hero:after{font-size:136px;top:-8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* V11 · Midnight Violet + Electric Blue: sem tons de verde */
+:root{--bg:#090b15;--panel:#141829;--stroke:#2a304b;--ink:#f3f5ff;--muted:#a0a9c5;--green:#8b8dff;--danger:#ff9eae;--shadow:0 14px 42px #0006}
+body{background:radial-gradient(ellipse 75% 30% at 50% -7%,#27224c 0%,transparent 78%),linear-gradient(180deg,#0a0e1e,#090b15 70%);color:var(--ink)}
+header small{color:#a9a8ff}.pill{background:#242446;border-color:#4e4e8f;color:#c4c3ff;box-shadow:none}
+.card{background:linear-gradient(150deg,#171c30,#101525);border-color:#303753;box-shadow:0 18px 48px #01041455}
+.stat{background:linear-gradient(140deg,#212642,#171c33);border-color:#363b65}.stat b{color:#c5bdff}
+button{background:linear-gradient(135deg,#9e9bff,#777df1);color:#0d0f25;box-shadow:0 4px 20px #6b62db24}button.secondary{background:#2b2e49;color:#eef0ff}
+.days button{background:#252943;border-color:#383e65}.days button.active{background:#9b98f9;border-color:#9b98f9;color:#0b1030}
+input,select,textarea{background:#0d1226;border-color:#3d4464;color:#f0f1ff}input:focus,select:focus,textarea:focus{border-color:#a7a2ff;box-shadow:0 0 0 2px #a7a2ff30}
+.tabs{background:#111429ef;border-color:#2d3557}.tabs button.active{background:#2e2850;color:#d3c8ff}.hint{background:#24233e;color:#dad9ff;border-color:#a09bff}
+.exercise{background:#11182b;border-color:#303955}.exercise summary{color:#cfc7ff}.exercise details[open]{background:#1c2039}
+.series-row,.row{border-color:#313852}.bar{background:#292b47}.bar>div{background:linear-gradient(90deg,#777cfa,#d1a6ff)}.checks{accent-color:#8f87ef}
+.hero{background:radial-gradient(ellipse at 86% 5%,#5c4c9c70 0%,transparent 53%),linear-gradient(138deg,#28254e,#171d39 72%,#16182a);border:1px solid #5d5798;min-height:270px}
+.hero:after{content:'80';color:#dad1ff0d;right:0;top:-18px;font-size:170px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.hero-date{font-size:12px;color:#c6c6e9}.hero-title{margin:20px 0 8px;font-size:clamp(29px,5vw,46px)}.hero-title em{color:#c2b6ff;font-style:normal}.hero-sub{color:#cdd0e9}
+.hero-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:23px 0 15px}.hero-numbers>div{padding:12px;border:1px solid #68629d70;border-radius:13px;background:#12172d74;min-width:0}.hero-numbers span{display:block;font-size:10px;color:#b5b8d7;letter-spacing:.4px}.hero-numbers strong{display:block;font-size:clamp(19px,4vw,30px);margin-top:5px;color:#f6f1ff}.hero-numbers strong small{font-size:12px;color:#c2c4e2}
+.hero-progress{display:flex;justify-content:space-between;font-size:12px;color:#c8c9eb;margin-bottom:7px}.hero-progress b{color:#e5c9ff}.quick-actions button{min-width:0;white-space:normal}.section-tag{background:#3b3267;color:#e1d3ff}.motivational{background:#22213d;border-color:#494477;color:#dad7ff}.review-title{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.review-title b{color:#c8bfff}.review-title span{font-size:12px;color:#abb4d5}.review-mini{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #333956;color:#c6cbec}
+@media(max-width:410px){.hero-numbers{gap:6px}.hero-numbers>div{padding:9px}.hero-numbers span{font-size:9px}.hero-numbers strong{font-size:18px}}
+
+/* V12 premium — azul profundo, violeta e coral; sem verde */
+:root{--bg:#090c17;--panel:#121829;--stroke:#303953;--ink:#f3f4ff;--muted:#a0a9c3;--green:#9384ff;--danger:#ff9b94;--shadow:0 20px 55px rgba(0,0,0,.34)}
+body{background:radial-gradient(ellipse 75% 35% at 88% 2%,rgba(116,82,231,.22),transparent 85%),radial-gradient(ellipse 70% 40% at 0 22%,rgba(60,107,211,.12),transparent 82%),#080c17;color:var(--ink)}
+header small{color:#a5a5ff}header h1{color:#f7f6ff;letter-spacing:-1.3px}
+.card{background:linear-gradient(155deg,#172039 0%,#111726 77%);border:1px solid rgba(174,186,232,.14);box-shadow:0 14px 50px #03061070;border-radius:22px}
+.card h2{color:#f4f4ff}.stat{background:#202746;border:1px solid #374065}.stat b{color:#a8a3ff}
+button{background:linear-gradient(125deg,#7a6bff,#a091ff);color:#fff;box-shadow:0 8px 24px #6857df3a;font-weight:750}
+button.secondary{background:#272f4c;color:#e2e6ff;box-shadow:none}button.ghost{border-color:#404a6e}
+input,textarea,select{background:#10172a;border:1px solid #3c4669;color:#f4f5ff}input:focus,textarea:focus,select:focus{border-color:#9384ff;box-shadow:0 0 0 3px #8b77ff26}
+label{color:#c3c9e4}.row{border-color:#303a56}.sub,.caption{color:#a8b1d0}
+.tabs{background:#101525f5;border-color:#303958}.tabs button{color:#a3a9c4}.tabs button.active{background:#282745;color:#c5baff}
+.pill{color:#b7acff;background:#292743;border:1px solid #55518d;box-shadow:none}
+.days button{background:#242c46;border:1px solid #394362;color:#d9def4}.days button.active{background:linear-gradient(135deg,#756aff,#9e91ff);border-color:#aaa1ff;color:#fff}
+.hint{background:#22243f;border-color:#958bff;color:#e2defd}.warn{border-left-color:#ff979e}
+.exercise{background:#151d31;border:1px solid #333d60}.exercise details[open]{background:#222941}.exercise summary{color:#c5baff}
+.series-row{border-color:#303a58}.series-row input{background:#0e1729}.series-title .caption{color:#aab6d7}
+.bar{background:#353a5d}.bar>div{background:linear-gradient(90deg,#7168ff,#ba9dff)}.checks{accent-color:#9085ff}
+.hero{background:radial-gradient(ellipse at 90% 8%,rgba(146,112,255,.28),transparent 50%),linear-gradient(130deg,#242548,#141b38 74%);border:1px solid #4f4a81}
+.hero:after{color:#bdb5ff0a}.hero-kicker,.hero-micro strong{color:#c5baff}.hero-sub{color:#d5d8ed}.hero-micro{color:#cbd0e7}
+.section-tag{background:#322c59;color:#cfc4ff}.motivational{background:#1a1d36;border-color:#45416c;color:#cdd1f2}
+#toast{background:#322d57;color:#f9f8ff}
+@media(min-width:700px){.card{padding:25px 28px}.exercise{padding:20px}.hero{padding:32px}}
+
+/* V13 — suplementação dedicada, responsiva */
+.tabs button{max-width:150px;font-size:10px}
+.supplement-lead{background:radial-gradient(ellipse at 90% 5%,#6658ba4a,transparent 60%),linear-gradient(135deg,#222848,#131a2d)}
+.s-kicker{letter-spacing:1.8px;font-size:10px;color:#c0b6ff;font-weight:800}
+.s-product{padding:17px 0;border-bottom:1px solid #323b5d}.s-product:last-child{border:0}.s-prodhead{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:12px}.s-prodhead>b{font-size:15px}.s-chip{font-size:10px;line-height:1.2;white-space:normal;text-align:center;border:1px solid #465275;background:#292e4b;border-radius:16px;padding:7px 8px;color:#d6dcff;max-width:120px;flex:0 0 auto}.s-chip.alert{border-color:#b87983;color:#ffd3d2;background:#4a2a40}.s-chip.ok{border-color:#6b65ad;color:#e1d6ff}
+.s-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:11px;row-gap:2px}.s-grid label{min-width:0;font-size:12px}.s-grid input,.s-grid select{font-size:14px;margin:5px 0 10px}.s-switch{display:flex;align-items:center;gap:9px;font-size:12px}.s-switch input{width:19px;height:19px;margin:0;accent-color:#a399ff}.s-foot{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:14px}.s-foot>div:first-child{flex:1}.s-foot small{display:block;color:#b5bde0;font-size:11px;margin-top:6px}.s-actions{display:grid;gap:6px;min-width:112px}.s-actions button{font-size:12px;padding:8px 10px}.s-notice{padding:11px 12px;border:1px solid #755270;background:#3c263b;border-radius:12px;margin:8px 0;font-size:13px}.s-positive{padding:10px 12px;background:#242746;border-radius:10px}.s-buy{padding:11px 0;border-bottom:1px solid #303958}.s-buy:last-child{border:0}
+@media(max-width:470px){.tabs{padding-left:0;padding-right:0}.tabs button{font-size:9px}.tabs button div{font-size:17px!important}.s-prodhead{flex-wrap:wrap}.s-chip{max-width:none}.s-foot{display:block}.s-actions{display:flex;margin-top:10px}.s-actions button{flex:1}.s-grid{gap:7px}}
+</style></head><body><header><div class="flex"><div><small>PROJETO 80 · APP</small><h1 id="pageTitle">Minha evolução</h1></div><span class="pill">OFFLINE</span></div></header><main id="app"></main><nav class="tabs" id="tabs"></nav><div id="toast"></div><script>
+'use strict';const KEY='projeto80-v1',START='2026-12-07',TARGET='2027-05-15';const days=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];const workouts=[
+{title:'Segunda · Peito e bíceps',list:[['Supino reto máquina','3','8'],['Supino inclinado halteres','3','10'],['Elevação lateral','2','15'],['Rosca Scott','3','10'],['Rosca martelo','3','12']]},
+{title:'Terça · Costas e tríceps',list:[['Puxada alta frente','3','8'],['Remada articulada com apoio','3','10'],['Remada baixa neutra','3','10'],['Tríceps corda','3','12'],['Tríceps francês polia','3','12']]},
+{title:'Quarta · Abdômen e estabilidade pélvica',list:[['Prancha frontal','3','30 segundos'],['Dead bug','3','8 repetições por lado'],['Prancha lateral','2','20 segundos por lado'],['Abdominal reverso','3','12'],['Pallof press na polia','2','10 repetições por lado'],['Ponte de glúteos no solo','2','12'],['Bicicleta ergométrica leve','1','12 minutos']]},
+{title:'Quinta · Quadríceps e ombros',list:[['Leg press 45°','3','10'],['Agachamento Smith','3','10'],['Cadeira extensora','2','12'],['Desenvolvimento máquina','3','10'],['Elevação lateral','3','15'],['Panturrilha sentado','3','15']]},
+{title:'Sexta · Posterior e glúteos',list:[['Terra romeno halteres','3','8'],['Elevação pélvica máquina','3','10'],['Mesa flexora','3','12'],['Cadeira abdutora','3','15'],['Panturrilha em pé','4','15']]},
+{title:'Sábado · Complementar curto (opcional)',list:[['Puxada alta neutra','2','12'],['Supino reto máquina','2','12'],['Crucifixo invertido','2','15'],['Bicicleta ergométrica leve','1','10 minutos']]},
+{title:'Domingo · Caminhada opcional',list:[['Caminhada confortável','1','30 minutos']]}];const veg=['repolho','abóbora','cenoura','chuchu'];const initial={userName:'César',startWeight:112,targetWeight:80,waist:108,targetDate:TARGET,weights:[],waists:[],logs:{},liftLogs:[],supplements:[{id:'creatina',name:'Creatina monohidratada',info:'3 g por porção no rótulo; confirmar indicação e uso',enabled:false},{id:'whey',name:'Whey protein',info:'Opcional para complementar proteína',enabled:false},{id:'omega',name:'Ômega-3',info:'3 cápsulas: EPA 990 mg + DHA 660 mg no rótulo; uso a confirmar',enabled:false},{id:'citrulina',name:'Citrulina malato',info:'Dose do produto ainda não confirmada',enabled:false},{id:'tribulus',name:'Tribulus',info:'Sem evidência consistente de aumento de testosterona',enabled:false},{id:'zma',name:'ZMA',info:'Não combinar automaticamente com outro magnésio',enabled:false},{id:'alcar',name:'Acetil-L-carnitina',info:'Não é necessária para perda de gordura',enabled:false},{id:'orlistate',name:'Orlistate (medicamento)',info:'Somente com orientação profissional',enabled:false}]};function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&typeof x==='object'?{...structuredClone(initial),...x,userName:x.userName||'César'}:structuredClone(initial)}catch{return structuredClone(initial)}}let data=load();
+const SUPPLEMENT_CATALOG={
+ creatina:{use:'Apoio à força e ao treino',plan:'Candidato a manter',next:'Comprar creatina monohidratada apenas se a sua acabar e você estiver utilizando.',unit:'g',time:'10:00',dose:3},
+ whey:{use:'Complementar proteína quando alimentação não atingir a meta',plan:'Condicional',next:'Comprar whey somente se houver necessidade de complementar proteína.',unit:'g',time:'20:30',dose:null},
+ omega:{use:'Ômega-3, 990 mg EPA + 660 mg DHA em 3 cápsulas',plan:'Avaliar alimentação e necessidade',next:'Repor apenas se o uso estiver indicado.',unit:'cáps.',time:'13:00',dose:null},
+ citrulina:{use:'Possível benefício pequeno e incerto no treino',plan:'Não priorizar',next:'Não comprar automaticamente.',unit:'g',time:'18:00',dose:null},
+ tribulus:{use:'Não demonstrou aumento consistente da testosterona',plan:'Encerrar ao acabar / sem reposição',next:'Não recomprar tribulus.',unit:'comprim.',time:'10:00',dose:null},
+ zma:{use:'Pode duplicar magnésio de outro produto',plan:'Não recomprar automaticamente',next:'Não recomprar sem indicação de deficiência.',unit:'cáps.',time:'22:30',dose:null},
+ alcar:{use:'Sem benefício consistente para emagrecimento',plan:'Encerrar / sem reposição',next:'Não recomprar acetil-L-carnitina.',unit:'cáps.',time:'10:00',dose:null},
+ orlistate:{use:'Medicamento sujeito a avaliação profissional',plan:'Medicamento — não ativar sem prescrição',next:'Nenhuma compra automática.',unit:'cáps.',time:'13:00',dose:null,medicine:true},
+ d3k2:{use:'Rótulo: vitamina D 2.000 UI e vitamina K2 149 µg',plan:'Somente se houver indicação',next:'Não repor sem avaliar necessidade e contraindicações.',unit:'cáps.',time:'13:00',dose:null},
+ magnesio:{use:'Magnésio treonato; conferir dosagem e interações',plan:'Não usar juntamente ao ZMA sem avaliação',next:'Não comprar automaticamente.',unit:'cáps.',time:'22:30',dose:null}
+};
+function migrateSupplements(){if(!Array.isArray(data.supplements))data.supplements=[];
+const names={d3k2:'Vitamina D3 + K2',magnesio:'Magnésio treonato'};
+for(const [id,cat] of Object.entries(SUPPLEMENT_CATALOG)){
+ let s=data.supplements.find(x=>x.id===id);
+ if(!s){s={id,name:names[id]||id,info:cat.use,enabled:false};data.supplements.push(s)}
+ if(s.inventory===undefined)s.inventory=null;
+ if(s.dailyDose===undefined)s.dailyDose=null;
+ if(s.unit===undefined)s.unit=cat.unit;
+ if(s.time===undefined)s.time=cat.time;
+ if(s.useLogs===undefined)s.useLogs=[];
+ if(s.approved===undefined)s.approved=false;
+ if(s.reminder===undefined)s.reminder=true;
+ if(s.reviewed===undefined)s.reviewed=false;
+}
+}
+migrateSupplements();
+if(data.dropStep==null||Number(data.dropStep)===1){data.dropStep=2.5;localStorage.setItem(KEY,JSON.stringify(data))}let tab='inicio',selected=new Date().toISOString().slice(0,10);function save(){localStorage.setItem(KEY,JSON.stringify(data))}function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function show(msg){let e=document.getElementById('toast');e.textContent=msg;e.style.display='block';setTimeout(()=>e.style.display='none',2400)}function dateObj(s){return new Date(s+'T12:00:00')}function iso(d){let y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}function weekStart(s){let d=dateObj(s),k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d)}function dayN(s){return (dateObj(s).getDay()+6)%7}function weekN(s){return Math.max(0,Math.floor((dateObj(s)-dateObj(START))/86400000/7))}function fmt(s){return dateObj(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})}function f(x,d=1){return Number(x).toFixed(d).replace('.',',')}function latest(){return [...data.weights].sort((a,b)=>a.date.localeCompare(b.date)).at(-1)?.kg??data.startWeight}function logFor(s){return data.logs[s]||{done:{},hunger:'',sleep:'',pain:'',extra:''}}function card(t,body){return `<section class="card"><h2>${t}</h2>${body}</section>`}function input(label,id,val,type='text'){return `<label>${label}<input id="${id}" type="${type}" value="${esc(val)}"></label>`}function render(){document.getElementById('pageTitle').textContent=({inicio:'Minha evolução',semana:'Minha semana',treino:'Meu treino',registro:'Evolução',suplementos:'Suplementação',ajustes:'Configurações'})[tab];let tabs=[['inicio','⌂','Início'],['semana','▦','Semana'],['treino','▣','Treino'],['registro','↗','Evolução'],['suplementos','◈','Suplementos'],['ajustes','⚙','Ajustes']];document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'active':''}" onclick="changeTab('${t[0]}')"><div style="font-size:19px">${t[1]}</div>${t[2]}</button>`).join('');document.getElementById('app').innerHTML=({inicio:home,semana:week,treino:training,registro:progress,suplementos:supplementPage,ajustes:settings})[tab]()}function changeTab(t){tab=t;render()}function weekSummary(referenceDate=selected){
+ const ws=weekStart(referenceDate), av=weeklyAverages(),prev=av.filter(x=>x.w<ws&&x.count>=2).slice(-4);
+ const last=prev.at(-1),earlier=prev.at(-3);
+ const current=latest(),dailyStart=dateObj(START),targetDay=dateObj(data.targetDate);
+ const planned=data.startWeight-(data.startWeight-data.targetWeight)*Math.min(1,Math.max(0,(dateObj(ws)-dailyStart)/(targetDay-dailyStart)));
+ let status='Aguardando dados',plan='Registre o peso três vezes por semana para ativar a revisão.',mode='pending';
+ if(last&&earlier&&prev.length>=3){
+  const weeks=(dateObj(last.w)-dateObj(earlier.w))/604800000;
+  const weeklyLoss=(earlier.avg-last.avg)/Math.max(1,weeks);
+  const safeUpper=Math.max(.3,.01*last.avg);
+  if(weeklyLoss>safeUpper){mode='fast';status='Ritmo acima do previsto';plan='Na próxima semana, preserve a alimentação e priorize a recuperação. Não aumente o cardio nem reduza porções.';}
+  else if(weeklyLoss>=.004*last.avg){mode='good';status='Evolução consistente';plan='Na próxima semana, mantenha o cardápio e progrida cargas somente com boa execução.';}
+  else{mode='slow';status='Revisar a constância';plan='Na próxima semana, mantenha as refeições e inclua 10 minutos de caminhada leve no sábado se estiver recuperado. Confira registros de fome, sono e treinos.';}
+  if(last.avg<=data.targetWeight){mode='goal';status='Meta de peso alcançada';plan='Priorize manutenção e avaliação de composição corporal.';}
+ }
+ return {status,plan,mode,planned,last,previous:prev};
+}
+function home(){
+ const current=latest(),remaining=Math.max(0,current-data.targetWeight),lost=Math.max(0,data.startWeight-current),total=Math.max(1,data.startWeight-data.targetWeight),percent=Math.min(100,Math.max(0,100*lost/total));
+ const weekCount=weekN(selected)+1,todays=logFor(selected),doneMeals=Object.keys(todays.done||{}).filter(k=>k.startsWith('meal')&&todays.done[k]).length,doneWorkout=!!todays.done?.workout;
+ const daysLeft=Math.max(0,Math.ceil((dateObj(data.targetDate)-dateObj(selected))/86400000)),review=weekSummary(selected);
+ const motivation=doneMeals>=4&&doneWorkout?'Seu dia está registrado. Continue construindo consistência.':doneMeals>=2?'Seu progresso é medido pelo que você faz durante a semana.':'Registre seu dia e acompanhe seu progresso com clareza.';
+ return `<section class="card hero"><div class="hero-top"><span class="section-tag">◈ PROJETO 80 · SEMANA ${weekCount}</span><span class="hero-date">${fmt(selected)}</span></div><h2 class="hero-title">Seu plano, <em>${esc(data.userName||'César')}.</em><br>Seu próximo nível.</h2><p class="hero-sub">Uma semana de cada vez. Treino, alimentação e evolução no mesmo lugar.</p><div class="hero-numbers"><div><span>PESO ATUAL</span><strong>${f(current)}<small> kg</small></strong></div><div><span>OBJETIVO</span><strong>${f(data.targetWeight)}<small> kg</small></strong></div><div><span>ATÉ A META</span><strong>${f(remaining)}<small> kg</small></strong></div></div><div class="hero-progress"><span>Progresso acumulado</span><b>${f(percent,0)}%</b></div><div class="bar"><div style="width:${percent}%"></div></div><div class="quick-actions"><button onclick="changeTab('semana')">Abrir meu plano</button><button class="secondary" onclick="changeTab('treino')">Ver treino</button></div></section>`+
+ card('Resumo de hoje',`<div class="dashboard-rows"><div class="row"><span>Refeições concluídas</span><b>${doneMeals}/5</b></div><div class="row"><span>Treino</span><b>${doneWorkout?'Concluído':'A registrar'}</b></div><div class="row"><span>Hoje</span><b style="text-align:right;max-width:60%">${esc(workouts[dayN(selected)].title.replace(/^.*?· /,''))}</b></div></div><div class="motivational">${motivation}</div>`)+
+ card('Registrar meu peso',`${input('Data','dateWeight',selected,'date')}${input('Peso (kg)','kg','','number')}<button onclick="addWeight()">Salvar pesagem</button><p class="sub">Segunda, quarta e sexta, sempre nas mesmas condições.</p>`)+
+ card('Revisão automática da semana',`<div class="review-title"><b>${review.status}</b><span>${daysLeft} dias até ${fmt(data.targetDate)}</span></div><p>${review.plan}</p><div class="review-mini"><span>Referência de peso da semana</span><b>${f(review.planned)} kg</b></div><p class="sub">A data é uma meta desejada, não uma obrigação de perder peso a qualquer custo. A análise é feita com a tendência de pelo menos três semanas de pesagens.</p>`)
+}
+function dayButtons(){let ws=weekStart(selected);return `<div class="days">${days.map((d,i)=>{let x=dateObj(ws);x.setDate(x.getDate()+i);let date=iso(x);return `<button class="${selected===date?'active':''}" onclick="selectDay('${date}')">${d}<br>${x.getDate()}</button>`}).join('')}</div><div class="flex" style="margin-top:10px"><button class="secondary" onclick="moveWeek(-7)">◀ Anterior</button><span class="sub">Semana ${weekN(selected)+1}</span><button class="secondary" onclick="moveWeek(7)">Próxima ▶</button></div>`}function selectDay(x){selected=x;render()}function moveWeek(x){let d=dateObj(selected);d.setDate(d.getDate()+x);selected=iso(d);render()}function meals(s){
+ const w=weekN(s)%4, sun=dayN(s)===6, meat=[1,4].includes(dayN(s));
+ const weeks=[
+  {breakfast:'2 ovos + pão francês 50 g + café sem açúcar', snack:'1 banana 100 g + amendoim torrado sem sal 20 g', supper:'Iogurte natural 170 g + aveia 20 g', veg:'repolho cozido 150 g', dinnerCarb:'arroz cozido 160 g', lunchCarb:'arroz cozido 160 g'},
+  {breakfast:'2 ovos + pão francês 50 g + café sem açúcar', snack:'1 maçã 130 g + amendoim torrado sem sal 20 g', supper:'Leite desnatado 250 ml + aveia 25 g', veg:'abóbora cozida 150 g', dinnerCarb:'purê de batata 220 g', lunchCarb:'arroz cozido 160 g'},
+  {breakfast:'2 ovos + pão francês 50 g + café sem açúcar', snack:'1 pão francês 50 g + pasta de amendoim 20 g', supper:'Iogurte natural 170 g + 1 banana 90 g', veg:'cenoura cozida 150 g', dinnerCarb:'arroz cozido 160 g', lunchCarb:'arroz cozido 160 g'},
+  {breakfast:'2 ovos + pão francês 50 g + café sem açúcar', snack:'2 tangerinas pequenas (160 g sem casca) + amendoim torrado 20 g', supper:'Leite desnatado 250 ml + aveia 25 g', veg:'chuchu cozido 150 g', dinnerCarb:'purê de batata 220 g', lunchCarb:'arroz cozido 160 g'}
+ ];
+ const v=weeks[w];
+ const firstWeek=weekN(s)===0; const protein=firstWeek?'Filé de peito de frango pronto 160 g':'Coxa/sobrecoxa pronta sem osso e pele 160 g';
+ return [
+ ['10h',v.breakfast],
+ ['13h',sun?'Almoço livre planejado — apenas uma refeição, sem compensações':`${protein} + ${v.lunchCarb} + feijão cozido 150 g + ${v.veg}`],
+ ['17h',v.snack],
+ ['20h30',`${firstWeek?'Filé de peito de frango pronto 160 g':(meat?'Acém moído pronto 160 g':'Coxa/sobrecoxa pronta 160 g')} + ${v.dinnerCarb} + feijão cozido 130 g + ${v.veg}`],
+ ['22h30',v.supper]
+ ];
+}
+function check(k,description){let l=logFor(selected);return `<label class="row" style="color:var(--ink);font-size:14px"><input class="checks" type="checkbox" ${l.done[k]?'checked':''} onchange="setCheck('${k}',this.checked)"><span style="flex:1">${description}</span></label>`}function setCheck(k,v){if(!data.logs[selected])data.logs[selected]={done:{}};data.logs[selected].done[k]=v;save()}function week(){let l=logFor(selected),revision=weekSummary(selected);return card('Calendário',dayButtons())+card('1. Alimentação · alimentos prontos',`<p class="sub">Semana ${weekN(selected)+1} · base de almoço e jantar mantida. Lanche das 17h e ceia variam a cada semana. Pesos depois de pronto; carnes sem osso/pele.</p>${meals(selected).map((m,i)=>check('meal'+i,`<b>${m[0]}</b><span class="caption">${esc(m[1])}</span>`)).join('')}`)+card('2. Treinamento',`<p><b>${esc(workouts[dayN(selected)].title)}</b></p>${check('workout',dayN(selected)===6?'Caminhada feita (opcional)':dayN(selected)===2?'Treino de abdômen concluído':'Treino concluído')}${dayN(selected)===5&&revision.mode==='slow'?check('walkExtra','Caminhada leve adicional · 10 minutos (opcional)'):''}<button class="secondary" onclick="changeTab('treino')">Ver exercícios</button>`)+card('Revisão semanal',`<b>${revision.status}</b><p class="sub">${revision.plan}</p>`)+card('3. Suplementação',`<p class="sub">${esc(weeklySupplementSummary(selected))}</p><button class="secondary" onclick="changeTab('suplementos')">Abrir meus suplementos</button>` )+card('Check-in',`<label>Fome antes de dormir (0 a 10)<input id="hunger" type="number" min="0" max="10" value="${esc(l.hunger??'')}"></label><label>Horas de sono<input id="sleep" type="number" min="0" max="16" step="0.5" value="${esc(l.sleep??'')}"></label><label>Desconforto ou dor (0 a 10)<input id="pain" type="number" min="0" max="10" value="${esc(l.pain??'')}"></label><label>Comi fora do plano? Descreva sem culpa<textarea id="extra">${esc(l.extra??'')}</textarea></label><button onclick="saveCheckin()">Salvar check-in</button>`)}function saveCheckin(){let l=data.logs[selected]||{done:{}};for(let k of ['hunger','sleep','pain','extra'])l[k]=document.getElementById(k).value;data.logs[selected]=l;save();show('Check-in salvo')}const EXERCISE_GUIDE={
+'Supino reto máquina':{rest:150,type:'Composto',tip:'Ajuste o banco para as pegadas ficarem na altura do meio do peito. Encoste costas e quadril no apoio; mantenha pés inteiros no chão. Empurre até quase estender os cotovelos. Volte em 2 segundos, sem deixar ombros avançarem ou o peso bater.'},
+'Remada articulada com apoio':{rest:150,type:'Composto',tip:'Ajuste o assento para apoiar o peito no encosto. Mantenha tronco e peito apoiados. Puxe levando cotovelos para trás sem encolher os ombros; retorne os braços por completo e sem arrancos.'},
+'Supino inclinado halteres':{rest:150,type:'Composto',tip:'Ajuste o encosto para cerca de 30 graus. Comece com halteres ao lado do alto do peito, punhos alinhados. Empurre para cima sem bater os halteres; desça lentamente mantendo os cotovelos em ângulo confortável.'},
+'Puxada alta neutra':{rest:150,type:'Composto',tip:'Prenda bem as coxas sob o apoio. Segure a pegada neutra, eleve o peito e puxe os cotovelos para baixo até as mãos se aproximarem da parte alta do peito. Retorne devagar sem inclinar o corpo para trás.'},
+'Elevação lateral':{rest:90,type:'Isolador',tip:'Em pé, segure os halteres ao lado das coxas e flexione levemente os cotovelos. Levante os braços lateralmente até perto da altura dos ombros. Desça em 2 segundos sem balançar o tronco ou encolher os ombros.'},
+'Rosca Scott':{rest:90,type:'Isolador',tip:'Ajuste a altura do banco para as axilas encostarem no topo do apoio. Mantenha braços apoiados e levante sem tirar os cotovelos do banco. Desça até perto da extensão total com controle, sem soltar o peso.'},
+'Tríceps corda':{rest:90,type:'Isolador',tip:'Ajuste a polia na posição alta e fique com cotovelos encostados nas costelas. Estenda os cotovelos e separe discretamente as pontas da corda no final. Retorne até cerca de 90 graus sem mexer ombros ou tronco.'},
+'Leg press 45°':{rest:180,type:'Composto',tip:'Sente com quadril e lombar firmes no encosto. Coloque pés aproximadamente na largura dos ombros. Flexione os joelhos até onde conseguir sem levantar o quadril nem sentir dor na frente da coxa; empurre com toda a planta dos pés sem travar os joelhos.'},
+'Agachamento Smith':{rest:180,type:'Composto',tip:'Posicione a barra sobre a parte alta das costas, nunca no pescoço. Pés firmes em posição confortável e abdômen contraído. Flexione quadril e joelhos juntos, mantendo calcanhares apoiados. Suba sem jogar o tronco para frente; interrompa se o reto femoral incomodar.'},
+'Cadeira extensora':{rest:90,type:'Isolador',tip:'Ajuste o eixo da máquina na linha do joelho e o rolo perto da parte baixa da canela. Mantenha as costas apoiadas; estenda os joelhos sem chutar ou fazer impulso. Volte devagar; não execute se sentir dor na parte anterior da coxa.'},
+'Cadeira flexora':{rest:90,type:'Isolador',tip:'Ajuste o encosto e alinhe os joelhos ao eixo da máquina. Apoie o rolo acima do calcanhar, segure as alças e flexione os joelhos sem levantar o quadril. Retorne lentamente até quase estender as pernas.'},
+'Panturrilha sentado':{rest:75,type:'Isolador',tip:'Sente com as coxas firmes sob os apoios e a parte da frente dos pés na plataforma. Abaixe os calcanhares lentamente; suba o máximo possível na ponta dos pés. Evite quicar na parte de baixo.'},
+'Puxada alta frente':{rest:150,type:'Composto',tip:'Ajuste o apoio nas coxas e segure a barra um pouco além da largura dos ombros. Puxe a barra para a parte alta do peito, levando cotovelos para baixo. Mantenha a coluna firme; não leve a barra atrás da cabeça.'},
+'Supino inclinado máquina':{rest:150,type:'Composto',tip:'Ajuste o banco para as pegadas começarem na altura do peito superior. Mantenha escápulas e quadril apoiados, pés no chão. Empurre sem elevar os ombros e desça controladamente até a amplitude confortável.'},
+'Remada baixa neutra':{rest:150,type:'Composto',tip:'Sente com joelhos ligeiramente flexionados, peito aberto e costas estáveis. Puxe a alça para a linha do umbigo, aproximando cotovelos das costelas. Não balance o tronco; retorne os braços devagar.'},
+'Desenvolvimento máquina':{rest:150,type:'Composto',tip:'Ajuste o banco para as mãos começarem aproximadamente à altura das orelhas. Mantenha costas apoiadas e abdômen firme. Empurre para cima sem arquear a lombar; desça até uma altura confortável.'},
+'Crucifixo invertido':{rest:90,type:'Isolador',tip:'Na máquina invertida, mantenha peito no encosto e braços quase estendidos. Abra os braços levando as mãos para os lados, sem encolher ombros nem projetar a cabeça. Volte lentamente.'},
+'Rosca martelo':{rest:90,type:'Isolador',tip:'Segure halteres com as palmas voltadas para dentro e cotovelos ao lado do tronco. Flexione os cotovelos sem girar os punhos nem balançar o corpo. Desça controladamente.'},
+'Tríceps francês polia':{rest:90,type:'Isolador',tip:'Use corda na polia e fique de costas para a torre, com cotovelos apontando para a frente e para cima. Estenda os cotovelos sem abrir demais os braços. Retorne atrás da cabeça com controle e sem arquear a lombar.'},
+'Terra romeno halteres':{rest:180,type:'Composto',tip:'Fique em pé com halteres ao lado das coxas, joelhos levemente flexionados. Empurre o quadril para trás enquanto os halteres descem perto das pernas. Mantenha coluna neutra; pare quando perder a posição e suba contraindo glúteos.'},
+'Elevação pélvica máquina':{rest:150,type:'Composto',tip:'Ajuste o apoio sobre a dobra do quadril, pés firmes e joelhos dobrados. Eleve o quadril até alinhar ombros, quadril e joelhos; não arqueie a lombar para subir mais. Desça de forma controlada.'},
+'Mesa flexora':{rest:90,type:'Isolador',tip:'Deite de barriga para baixo com joelhos alinhados ao eixo e rolo logo acima dos calcanhares. Flexione os joelhos sem levantar quadril ou lombar do banco. Retorne lentamente.'},
+'Cadeira abdutora':{rest:90,type:'Isolador',tip:'Ajuste os apoios na face externa das coxas. Encoste as costas e abra as pernas de maneira controlada, sem impulsionar o tronco. Retorne devagar sem deixar as placas baterem.'},
+'Panturrilha em pé':{rest:75,type:'Isolador',tip:'Mantenha joelhos quase estendidos, pés na plataforma e tronco firme sob os apoios. Desça os calcanhares devagar e suba à ponta dos pés, sem impulso dos joelhos.'},
+ 'Prancha frontal':{rest:45,type:'Abdômen',tip:'Apoie os antebraços no chão, com cotovelos alinhados aos ombros. Estenda as pernas e mantenha cabeça, costas e quadril em linha. Contraia abdômen e glúteos, respire normalmente e segure por 30 segundos. Se a lombar afundar, pare e reinicie com joelhos apoiados.'},
+ 'Abdominal reverso':{rest:60,type:'Abdômen',tip:'Deite de costas, braços ao lado do corpo, joelhos dobrados a 90 graus. Contraia a barriga e aproxime os joelhos do peito, levantando levemente a pelve do chão, sem balançar as pernas. Abaixe devagar sem arquear a lombar. Faça 12 repetições.'},
+ 'Ponte de glúteos no solo':{rest:45,type:'Abdômen',tip:'Deite de costas, joelhos dobrados, pés apoiados no chão na largura do quadril. Empurre o chão com os calcanhares até elevar a pelve e alinhar ombros, quadril e joelhos. Mantenha abdômen firme, sem arquear a lombar. Desça lentamente. Faça 12 repetições.'},
+'Mobilidade tornozelo na parede':{rest:30,type:'Mobilidade',tip:'Fique de frente para uma parede com um pé à frente, a alguns centímetros dela. Mantendo o calcanhar no chão, leve o joelho em direção à parede e volte. Faça 10 movimentos lentos de cada lado. Não force dor no tornozelo.'},
+'Mobilidade de quadril 90/90':{rest:30,type:'Mobilidade',tip:'Sente no chão com uma perna à frente e outra ao lado, ambas dobradas aproximadamente a 90 graus. Gire lentamente os joelhos para o outro lado sem arrancos, usando as mãos no chão se necessário. Faça 8 alternâncias por lado.'},
+'Alongamento suave do flexor do quadril':{rest:30,type:'Mobilidade',tip:'Em posição de meio ajoelhado, mantenha a pelve nivelada e contraia levemente o glúteo da perna de trás. Desloque o corpo poucos centímetros para a frente até sentir alongamento leve na frente do quadril, nunca dor. Segure 30 segundos cada lado; atenção ao histórico no reto femoral.'},
+'Dead bug':{rest:45,type:'Abdômen',tip:'Deite de costas com joelhos e quadris dobrados e braços apontados para o teto. Contraia o abdômen para manter a lombar estável. Estenda devagar braço direito e perna esquerda sem encostar no chão, volte e alterne; 8 de cada lado.'},
+'Prancha lateral':{rest:45,type:'Abdômen',tip:'Apoie um antebraço no chão com cotovelo abaixo do ombro. Eleve o quadril até alinhar ombros, quadril e joelhos/pés, sem deixar a cintura cair. Mantenha 20 segundos por lado. Se difícil, apoie os joelhos.'},
+'Pallof press na polia':{rest:60,type:'Abdômen',tip:'Coloque a polia à altura do peito. Fique de lado para a máquina, pés afastados e joelhos relaxados. Segure a alça junto ao esterno e estenda os braços à frente sem girar o tronco; volte. Faça 10 repetições por lado com carga leve.'},
+'Bicicleta ergométrica leve':{rest:0,type:'Cardio',tip:'Ajuste o banco para o joelho permanecer levemente flexionado com o pedal na parte baixa. Pedale em intensidade em que ainda consiga falar frases completas, sem sprint. Pare se houver dor na coxa.'},
+'Caminhada confortável':{rest:0,type:'Cardio',tip:'Caminhe em ritmo em que consiga conversar normalmente. Mantenha passos confortáveis e postura ereta; interrompa se houver dor ou tontura.'}
+};
+function exerciseInfo(name){const g=EXERCISE_GUIDE[name]||{rest:90,type:'Exercício',tip:'Execute em amplitude confortável e sem dor.'};return {...g,compound:g.type==='Composto',cardio:['Cardio','Mobilidade','Abdômen'].includes(g.type)}}
+function priorSession(name,date){
+  const prior=data.liftLogs.filter(x=>x.name===name&&!x.drop&&x.date<date).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!prior.length)return [];
+  const d=prior[0].date;
+  return prior.filter(x=>x.date===d).sort((a,b)=>(a.set||0)-(b.set||0));
+}
+function savedSet(name,date,set){return data.liftLogs.find(x=>x.name===name&&!x.drop&&x.date===date&&x.set===set)}
+function plannedProgress(ex){
+  let prior=priorSession(ex[0],selected),required=Number(ex[1]);
+  if(!prior.length)return {message:'Registre a primeira série. Depois de salvar, a carga sugerida da série 2 aparecerá automaticamente.',prior:[],kg:null};
+  let last=prior.map(x=>`${f(x.kg)} kg × ${x.reps}`).join(' · '),range=ex[2].split(/[–-]/).map(Number),upper=range[1]||range[0];
+  const enough=prior.length>=required,valid=prior.every(x=>Number.isFinite(x.reps)&&Number.isFinite(x.kg)),maxed=valid&&enough&&prior.slice(0,required).every(x=>x.reps>=upper);
+  const weights=prior.map(x=>x.kg),same=weights.every(x=>x===weights[0]),base=same?weights[0]:null;
+  let pain=Number(logFor(prior[0].date).pain||0),recentPain=Number(logFor(selected).pain||0);
+  let msg='Último treino: '+last+'. ';
+  if(pain>0||recentPain>0){msg+='Você registrou desconforto: não aumente o peso. Se este exercício causar dor, pare.'}
+  else if(maxed&&same&&base>0){msg+='Você completou todas as repetições. Se foi confortável e sem dor, na próxima vez experimente aumentar só um nível da máquina ou o menor peso disponível.'}
+  else{msg+='Repita o mesmo peso e tente fazer uma repetição a mais, sem perder a execução.'}
+  return {message:msg,prior,kg:base,maxed};
+}
+// A ficha semanal herda automaticamente o número de séries já conquistado.
+// Só acrescenta UMA série a exercícios selecionados após duas sessões completas,
+// em semanas distintas, com todas as repetições atingidas e sem dor registrada.
+const SERIES_PRIORITY=new Set(['Supino reto máquina','Puxada alta neutra','Remada articulada com apoio','Supino inclinado máquina','Elevação lateral']);
+function exerciseSeries(ex,date=selected){
+ const base=Number(ex[1]);
+ if(!Number.isInteger(base)||!SERIES_PRIORITY.has(ex[0]))return base;
+ const ws=weekStart(date); data.seriesPlans??={};
+ const key=ws+'|'+ex[0];
+ if(Object.prototype.hasOwnProperty.call(data.seriesPlans,key))return data.seriesPlans[key];
+ const older=Object.entries(data.seriesPlans).filter(([k])=>k.endsWith('|'+ex[0])&&k.split('|')[0]<ws).sort((a,b)=>b[0].localeCompare(a[0]));
+ const inherited=older.length?Number(older[0][1]):base;
+ const byDate={};
+ for(const l of data.liftLogs){if(l.name===ex[0]&&!l.drop&&l.date<ws)(byDate[l.date]??=[]).push(l);}
+ const dates=Object.keys(byDate).sort().reverse();
+ let added=false;
+ if(inherited<Math.min(4,base+1)&&dates.length>=2){
+   const previousTwo=dates.slice(0,2);
+   const separated=weekStart(previousTwo[0])!==weekStart(previousTwo[1]);
+   const goal=parseInt(String(ex[2]),10)||10;
+   const success=previousTwo.every(d=>{
+      let rows=byDate[d],pain=Number(logFor(d).pain||0);
+      return pain===0&&rows.length>=inherited&&Array.from({length:inherited},(_,i)=>rows.some(x=>x.set===i+1&&Number(x.reps)>=goal)).every(Boolean);
+   });
+   added=separated&&success;
+ }
+ if(added){data.seriesPlans[key]=inherited+1;save();return inherited+1;}
+ return inherited;
+}
+function effectiveExercise(ex){const count=exerciseSeries(ex);return [ex[0],String(count),ex[2]];}
+function training(){
+ const p=workouts[dayN(selected)],d=dayN(selected);
+ const note=d===2?'Pranchas, abdômen e estabilidade. Pare se houver dor.':d===5?'Treino curto, opcional.':d===6?'Caminhada opcional. Domingo mantém uma refeição livre no almoço.':'';
+ return card('Escolher o dia',dayButtons())+card(p.title,`${note?`<p class="sub">${note}</p>`:''}<div id="exercises">${p.list.map((ex,i)=>exerciseCard(effectiveExercise(ex),i)).join('')}</div>`);
+}
+// Técnicas avançadas apenas em isoladores estáveis, uma redução por sessão.
+const DROP_EXERCISES={'Elevação lateral':{pct:20,reps:8},'Tríceps corda':{pct:20,reps:8}};
+function repRange(ex){const n=parseInt(String(ex[2]),10)||10;return {min:n,max:n}}
+function roundForMachine(x,step){return Math.max(step,Math.round(x/step)*step)}function machineUp(x,step){return Math.max(step,Math.ceil((x-1e-9)/step)*step)}function machineDown(x,step){return Math.max(step,Math.floor((x+1e-9)/step)*step)}
+function loadAndTargets(ex){
+  let n=Number(ex[1]),prior=priorSession(ex[0],selected),range=repRange(ex),today=data.liftLogs.filter(x=>x.date===selected&&x.name===ex[0]&&!x.drop);
+  let lastFullyDone=prior.length>=n&&prior.slice(0,n).every(x=>Number(x.reps)>=range.max);
+  let pain=Number(logFor(selected).pain||0)>0|| (prior.length&&Number(logFor(prior[0].date).pain||0)>0);
+  let targets=Array.from({length:n},(_,j)=>{
+    let prev=prior.find(x=>x.set===j+1)||null;
+    let actual=today.find(x=>x.set===j+1)||null;
+    let targetRep=range.max;
+    return {prev,actual,targetRep};
+  });
+  return {targets,range,prior,lastFullyDone,pain};
+}
+function dropLog(name,date){return data.liftLogs.find(x=>x.name===name&&x.date===date&&x.drop===true)}
+function getDropSuggestion(ex){
+  let conf=DROP_EXERCISES[ex[0]];if(!conf)return null;
+  const n=Number(effectiveExercise(ex)[1]),today=data.liftLogs.filter(x=>x.date===selected&&x.name===ex[0]&&!x.drop),p=priorSession(ex[0],selected);
+  let first=today.find(x=>x.set===1)||p.find(x=>x.set===1);
+  if(!first||!(first.kg>0))return {initial:false,reason:'Registre a carga da série 1 para calcular a redução.'};
+  const step=Number(data.dropStep)||2.5;
+  let calculated=roundForMachine(first.kg*(1-conf.pct/100),step);
+  if(calculated>=first.kg)calculated=machineDown(first.kg-step,step);
+  return {initial:true,base:first.kg,kg:Math.round(calculated*100)/100,reps:conf.reps,pct:conf.pct,source:today.some(x=>x.set===1)?'hoje':'último treino'};
+}
+function nextSeriesSuggestion(ex,series,plan){
+ const previousToday=savedSet(ex[0],selected,series-1);
+ const priorSeries=plan.prior.find(x=>x.set===series);
+ const goal=plan.range.max;
+ const increment=Number(data.dropStep)||2.5;
+ if(previousToday){
+  let proposed=Number(previousToday.kg),message='Mantenha a carga.';
+  // Séries seguintes usam a série anterior. Incremento nunca é obrigatório.
+  if(previousToday.reps>=goal+3 && proposed>0 && !plan.pain){
+    proposed=machineUp(proposed+increment,increment);
+    message='Fez pelo menos 3 repetições a mais: teste o menor incremento, somente se a técnica esteve boa.';
+  }else if(previousToday.reps<goal-1 && proposed>increment){
+    proposed=machineDown(proposed-increment,increment);
+    message='Faltaram duas ou mais repetições: teste um nível abaixo, sem insistir até a falha.';
+  }else if(previousToday.reps<goal){message='Mantenha o peso e tente a meta, sem perder a técnica.';}
+  if(plan.pain && proposed>previousToday.kg)proposed=previousToday.kg;
+  return {kg:proposed,reps:goal,reason:message,origin:'série '+(series-1)};
+ }
+ if(priorSeries){
+  const same=plan.prior.length>=Number(ex[1])&&plan.prior.every(x=>x.kg===plan.prior[0].kg);
+  const advance=plan.lastFullyDone&&same&&!plan.pain;
+  return {kg:advance?machineUp(priorSeries.kg+increment,increment):priorSeries.kg,reps:goal,reason:advance?'Último treino completo: aumento mínimo opcional.':'Carga da semana anterior.',origin:'último treino'};
+ }
+ return {kg:null,reps:goal,reason:series===1?'Preencha a carga usada; ao salvar, a série seguinte será preenchida.':'Salve a série anterior para receber a sugestão.',origin:''};
+}
+function exerciseCard(ex,i){
+ const n=Number(ex[1]),info=exerciseInfo(ex[0]),plan=loadAndTargets(ex);
+ if(info.cardio)return `<div class="exercise"><h3>${i+1}. ${esc(ex[0])}</h3><p><b>${esc(ex[1])} ${Number(ex[1])===1?'série':'séries'} · ${esc(ex[2])}</b>${info.rest?' · Descanso: '+info.rest+' segundos':''}</p><details open><summary>Como fazer este exercício</summary><p class="sub">${esc(info.tip)}</p></details><label class="row"><input class="checks" type="checkbox" ${logFor(selected).done['activity'+i]?'checked':''} onchange="setCheck('activity${i}',this.checked)"> Fiz esta atividade</label></div>`;
+ const rows=Array.from({length:n},(_,j)=>{
+   let k=j+1,cur=savedSet(ex[0],selected,k),suggest=nextSeriesSuggestion(ex,k,plan);
+   let ready=k===1||!!savedSet(ex[0],selected,k-1)||!!cur;
+   let kg=cur?cur.kg:(ready?suggest.kg:null);
+   let short=cur?'Salva':ready?(kg!==null&&kg!==''?'Carga sugerida':'Defina sua carga'):'Após série '+(k-1);
+   return `<div class="series-row"><div class="series-title"><b>Série ${k}</b><span class="caption">${suggest.reps} rep. · ${esc(short)}</span></div><label>Carga (kg)<input inputmode="decimal" type="number" min="0" step="0.5" id="load${i}_${k}" oninput="updateDropLive(${i})" value="${kg!==null&&kg!==''?esc(kg):''}" placeholder="kg" ${!ready?'disabled':''}></label><label>Feitas<input inputmode="numeric" type="number" min="1" max="60" step="1" id="reps${i}_${k}" value="${cur?esc(cur.reps):''}" placeholder="rep." ${!ready?'disabled':''}></label><button class="secondary" onclick="addLift(${i},${k})" ${!ready?'disabled':''}>${cur?'Atualizar':'Salvar'}</button></div>`;
+ }).join('');
+ const pain=plan.pain;
+ let history=plan.prior.length?`<p class="sub"><b>Última sessão:</b> ${plan.prior.map(x=>`${f(x.kg)} kg × ${x.reps}`).join(' · ')}</p>`:'';
+ let drop='';const conf=DROP_EXERCISES[ex[0]];
+ if(conf){
+  const ds=getDropSuggestion(ex),d=dropLog(ex[0],selected);
+  drop=`<div class="hint" style="border-left:3px solid var(--green);margin-top:14px"><b>Drop set opcional</b><p class="sub">Depois da última série: reduza a carga e faça as repetições indicadas. Não execute se houver dor.</p>${ds.initial?`<p><b>${f(ds.base)} kg → ${f(ds.kg)} kg · meta ${ds.reps} repetições.</b></p>`:``}<p class="caption" id="dropLive${i}"></p><div class="series-row"><div class="series-title"><b>Drop set</b><span class="caption">${conf.reps} repetições</span></div><label>Carga (kg)<input inputmode="decimal" type="number" step="0.5" min="0" id="dropKg${i}" value="${d?esc(d.kg):ds.initial?esc(ds.kg):''}" placeholder="Carga"></label><label>Repetições feitas<input inputmode="numeric" type="number" min="1" max="60" id="dropReps${i}" value="${d?esc(d.reps):''}" placeholder="Feitas"></label><button class="secondary" onclick="saveDrop(${i})">${d?'Atualizar':'Salvar'}</button></div></div>`;
+ }
+ return `<div class="exercise"><h3>${i+1}. ${esc(ex[0])}</h3><p class="sub"><b>${n} séries · ${esc(ex[2])} repetições por série</b> · ${esc(info.type)} · Descanso: <b>${info.rest} segundos</b></p><details><summary>Como fazer este exercício</summary><p class="sub">${esc(info.tip)}</p></details>${history}${pain?'<p class="hint">Você registrou desconforto: não aumente a carga. Pare se sentir dor.</p>':''}${rows}${drop}</div>`;
+}
+function updateDropLive(i){
+ const ex=workouts[dayN(selected)].list[i];if(!DROP_EXERCISES[ex[0]])return;
+ const field=document.getElementById('load'+i+'_1'),target=document.getElementById('dropKg'+i);
+ if(!field||!target||field.value==='')return;
+ const base=Number(field.value),step=Number(data.dropStep)||2.5;
+ if(!(base>step))return;
+ let weight=roundForMachine(base*0.8,step);if(weight>=base)weight=base-step;
+ target.value=String(Math.round(weight*100)/100);
+ const detail=document.getElementById('dropLive'+i);
+ if(detail)detail.textContent=''+f(base)+' kg → '+f(weight)+' kg · 8 rep. · pausa: 15 s.';
+}
+
+function addLift(i,set){
+ const p=workouts[dayN(selected)],kgRaw=document.getElementById('load'+i+'_'+set).value,repsRaw=document.getElementById('reps'+i+'_'+set).value,kg=Number(kgRaw),reps=Number(repsRaw);
+ if(kgRaw===''||repsRaw===''||!Number.isFinite(kg)||kg<0||!Number.isInteger(reps)||reps<1||reps>60){show('Preencha carga e repetições válidas');return}
+ let name=p.list[i][0],existing=savedSet(name,selected,set);
+ if(existing){Object.assign(existing,{kg,reps})}else{data.liftLogs.push({date:selected,name,set,kg,reps})}
+ save();render();show('Série '+set+' salva!')
+}
+function saveDrop(i){
+ const p=workouts[dayN(selected)],name=p.list[i][0];if(!DROP_EXERCISES[name])return;
+ const kgRaw=document.getElementById('dropKg'+i).value,repsRaw=document.getElementById('dropReps'+i).value,kg=Number(kgRaw),reps=Number(repsRaw);
+ if(kgRaw===''||repsRaw===''||!Number.isFinite(kg)||kg<=0||!Number.isInteger(reps)||reps<1||reps>60){show('Preencha o peso e repetições do drop set');return}
+ const existing=dropLog(name,selected);if(existing)Object.assign(existing,{kg,reps});else data.liftLogs.push({date:selected,name,set:Number(p.list[i][1])+1,kg,reps,drop:true});
+ save();render();show('Drop set registrado!')
+}
+function addWeight(){let kg=Number(document.getElementById('kg').value),date=document.getElementById('dateWeight').value;if(!date||!Number.isFinite(kg)||kg<25||kg>400){show('Informe data e peso válido');return}data.weights.push({date,kg});save();render();show('Peso registrado')}function weeklyAverages(){let m={};for(let x of data.weights){let w=weekStart(x.date);(m[w]??=[]).push(x.kg)}return Object.entries(m).sort((a,b)=>a[0].localeCompare(b[0])).map(([w,arr])=>({w,avg:arr.reduce((a,b)=>a+b,0)/arr.length,count:arr.length}))}function progress(){let av=weeklyAverages(),last=av.at(-1),trend=av.length>=3?((av.at(-1).avg-av.at(-3).avg)/((dateObj(av.at(-1).w)-dateObj(av.at(-3).w))/86400000/7)):null;let prediction=(trend!==null&&trend<-.1)?new Date(dateObj(av.at(-1).w).getTime()+Math.max(0,(last.avg-data.targetWeight)/(-trend))*7*86400000):null;return card('Evolução do peso',`<p><b>Última pesagem:</b> ${f(latest())} kg</p><p><b>Cintura inicial:</b> ${f(data.waist,0)} cm</p><p class="sub">Registre peso às segundas, quartas e sextas nas mesmas condições.</p>${input('Data da pesagem','dateWeight',selected,'date')}${input('Peso em kg','kg','','number')}<button onclick="addWeight()">Registrar peso</button>`)+card('Médias e previsão',`<p>${last?`Última média: <b>${f(last.avg)} kg</b> (${last.count} registro(s))`:'Sem registros reais suficientes.'}</p><p>${prediction&&av.at(-1).count>=2?`Previsão ilustrativa pelo ritmo recente: <b>${prediction.toLocaleDateString('pt-BR')}</b>`:'Previsão ainda indisponível: registre várias semanas com pesagens consistentes.'}</p><p class="sub">O cálculo inicial é uma extrapolação simples e pode mudar com a perda de peso. Não é garantia de chegada. Não recomenda restrições para compensar atraso.</p>${av.slice(-12).reverse().map(x=>`<div class="row"><span>Semana ${fmt(x.w)} (${x.count} medições)</span><b>${f(x.avg)} kg</b></div>`).join('')||'<p class="sub">Seus registros aparecerão aqui.</p>'}`)+card('Medidas de cintura',`${input('Data','waistDate',selected,'date')}${input('Cintura (cm)','waistCm','','number')}<button onclick="addWaist()">Registrar cintura</button>${data.waists.slice(-5).reverse().map(x=>`<div class="row"><span>${fmt(x.date)}</span><b>${f(x.cm)} cm</b></div>`).join('')}`)+card('Histórico de cargas',`${data.liftLogs.slice(-12).reverse().map(x=>`<div class="row"><span>${fmt(x.date)} · ${esc(x.name)}</span><b>${x.kg} kg × ${x.reps}</b></div>`).join('')||'<p class="sub">Ao registrar séries na academia, elas aparecerão aqui.</p>'}`)}function addWaist(){let cm=Number(document.getElementById('waistCm').value),date=document.getElementById('waistDate').value;if(!date||cm<40||cm>250){show('Cintura inválida');return}data.waists.push({date,cm});save();render();show('Medida salva')}function sCat(id){return SUPPLEMENT_CATALOG[id]||{use:'Produto cadastrado',plan:'Pendente de avaliação',next:'Não comprar automaticamente.',unit:'un.',time:'10:00',dose:null}}
+function sFmt(v){return Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2})}
+function sRemaining(x){return x.inventory===null||x.inventory===''?null:Number(x.inventory)}
+function sForecast(x,when=selected){const stock=sRemaining(x),daily=Number(x.dailyDose);if(stock===null||!(daily>0)||!x.enabled||!x.approved)return null;const today=iso(new Date());const daysFromToday=Math.max(0,Math.floor((dateObj(when)-dateObj(today))/86400000));return stock-daily*daysFromToday}
+function sDaysLeft(x){const a=sRemaining(x),d=Number(x.dailyDose);return a!==null&&x.enabled&&x.approved&&d>0?Math.floor(a/d):null}
+function sStatus(x){const cat=sCat(x.id),left=sDaysLeft(x);if(cat.medicine)return {title:'Medicamento: não programado',tone:'alert',detail:'Uso somente com orientação profissional.'};if(!x.enabled)return {title:'Não programado',tone:'neutral',detail:cat.plan};if(!x.approved)return {title:'Uso pendente de confirmação',tone:'alert',detail:'Confira a indicação, o rótulo e a dose antes de agendar.'};if(left!==null&&left<=0)return {title:'Estoque esgotado',tone:'alert',detail:cat.next};if(left!==null&&left<=7)return {title:'Estoque acabando',tone:'alert',detail:`Aproximadamente ${left} dia(s) restantes. ${cat.next}`};if(left!==null)return {title:'Em acompanhamento',tone:'ok',detail:`Estoque para cerca de ${left} dia(s).`};return {title:'Estoque não informado',tone:'neutral',detail:'Informe a quantidade restante para ativar a previsão.'}}
+function sWeekReview(ref=selected){const start=weekStart(ref),end=dateObj(start);end.setDate(end.getDate()+6);const e=iso(end);const out=[];for(const x of data.supplements){const st=sStatus(x),left=sDaysLeft(x);if(x.enabled&&x.approved&&left!==null){const r=sForecast(x,e);if(r!==null&&r<=Number(x.dailyDose||0)*7)out.push(`${x.name}: ${r<=0?'estoque insuficiente':'estoque baixo'}; ${sCat(x.id).next}`)}else if(st.tone==='alert'&&x.enabled)out.push(`${x.name}: ${st.detail}`)}return out}
+function weeklySupplementSummary(ref){const plans=data.supplements.filter(x=>x.enabled&&x.approved&&!sCat(x.id).medicine).length;const alerts=sWeekReview(ref);return `${plans} produto(s) com uso confirmado. ${alerts.length?alerts.length+' alerta(s) para esta semana.':'Sem alertas de estoque previstos.'}`}
+function supplementPage(){const alerts=sWeekReview(selected);return `
+<section class="card supplement-lead"><div class="flex"><div><small class="s-kicker">SEU ESTOQUE · PLANEJAMENTO SEMANAL</small><h2 style="font-size:24px;margin:7px 0">Suplementação</h2><p class="sub">Dose, horário, controle de uso e reposição em um único lugar.</p></div><span class="pill">${data.supplements.filter(x=>x.enabled&&x.approved).length} em uso</span></div></section>
+${card('Avisos da semana',`<p class="sub">Semana de ${fmt(weekStart(selected))}. As previsões dependem do estoque informado e do consumo previsto; não representam compras realizadas.</p>${alerts.length?alerts.map(t=>`<div class="s-notice">${esc(t)}</div>`).join(''):'<p class="s-positive">Nenhuma reposição prevista nesta semana.</p>'}`)}
+${card('Meus produtos', data.supplements.map(x=>{const cat=sCat(x.id),st=sStatus(x),d=sDaysLeft(x),isMed=!!cat.medicine;return `<div class="s-product">
+<div class="s-prodhead"><div><b>${esc(x.name)}</b><div class="sub">${esc(cat.use)}</div></div><span class="s-chip ${st.tone}">${esc(st.title)}</span></div>
+<div class="s-grid"><label>Estoque restante (${esc(x.unit)})<input id="stock-${x.id}" type="number" min="0" step="any" value="${x.inventory===null?'':esc(x.inventory)}" placeholder="Não informado"></label><label>Consumo por dia (${esc(x.unit)})<input id="dose-${x.id}" type="number" min="0" step="any" value="${x.dailyDose===null?'':esc(x.dailyDose)}" placeholder="A confirmar"></label><label>Horário (editável)<input id="time-${x.id}" type="time" value="${esc(x.time)}"></label><label>Uso programado<select id="enabled-${x.id}" ${isMed?'disabled':''}><option value="0" ${!x.enabled?'selected':''}>Não</option><option value="1" ${x.enabled?'selected':''}>Sim</option></select></label></div>
+<label class="s-switch"><input type="checkbox" id="approved-${x.id}" ${x.approved?'checked':''} ${isMed?'disabled':''}>Dose e indicação já conferidas</label>
+<div class="s-foot"><div><div class="sub">${esc(st.detail)}</div><small>Próxima decisão: ${esc(cat.next)}</small></div><div class="s-actions"><button class="secondary" onclick="saveSupplement('${x.id}')">Salvar</button><button ${!x.enabled||!x.approved||isMed||!(Number(x.dailyDose)>0)||sRemaining(x)===null||Number(sRemaining(x))<Number(x.dailyDose)?'disabled':''} onclick="takeSupplement('${x.id}')">Registrar uso</button></div></div>
+${x.useLogs?.length?`<p class="sub" style="margin-top:8px">Último registro: ${esc(x.useLogs.at(-1).date)} · ${sFmt(x.useLogs.at(-1).amount)} ${esc(x.unit)}</p>`:''}</div>`}).join(''))}
+${card('Próximas compras',`<div class="s-buy"><b>Prioridade 1 · Creatina</b><p class="sub">Repor somente quando estiver acabando e seu uso estiver indicado.</p></div><div class="s-buy"><b>Prioridade condicional · Whey</b><p class="sub">Comprar apenas se a dieta não fornecer proteína suficiente.</p></div><div class="s-buy"><b>Outros produtos</b><p class="sub">Tribulus e acetil-L-carnitina: não recomprar. ZMA, ômega-3, citrulina, vitamina D e magnésio: avaliar necessidade antes de comprar. Orlistate: medicamento, sem recomendação automática.</p></div><p class="sub">O app registra recomendações, mas nunca compra ou inicia um suplemento sozinho.</p>`)}
+`}
+function saveSupplement(id){const x=data.supplements.find(y=>y.id===id),cat=sCat(id);if(!x)return;const st=document.getElementById('stock-'+id).value,ds=document.getElementById('dose-'+id).value,tm=document.getElementById('time-'+id).value,on=document.getElementById('enabled-'+id).value==='1',ok=document.getElementById('approved-'+id).checked;if(st!==''&&(!Number.isFinite(+st)||+st<0)||ds!==''&&(!Number.isFinite(+ds)||+ds<0)){show('Confira estoque e consumo');return}if(on&&(!ok||!ds||+ds<=0)){show('Confirme a dose antes de programar');return}if(cat.medicine){show('Medicamento: não é possível programar sem orientação');return}x.inventory=st===''?null:+st;x.dailyDose=ds===''?null:+ds;x.time=tm;x.enabled=on;x.approved=ok;save();render();show('Produto atualizado')}
+function takeSupplement(id){const x=data.supplements.find(y=>y.id===id);if(!x||!x.enabled||!x.approved||sCat(id).medicine)return;const a=sRemaining(x),d=Number(x.dailyDose);if(a===null||!(d>0)||a<d){show('Verifique o estoque');return}x.inventory=Math.max(0,a-d);x.useLogs.push({date:iso(new Date()),amount:d,at:new Date().toISOString()});save();render();show('Uso registrado e estoque atualizado')}
+function settings(){return card('Metas pessoais',`${input('Seu nome','userName',data.userName||'César')}${input('Peso inicial (kg)','starting',data.startWeight,'number')}${input('Peso-alvo (kg)','target',data.targetWeight,'number')}${input('Cintura inicial (cm)','startingWaist',data.waist,'number')}${input('Data-alvo desejada','targetDate',data.targetDate,'date')}<button onclick="saveSettings()">Salvar metas</button>`)+card('Cálculo do drop set',`<p class="sub">Ajuste do peso sugerido conforme os incrementos disponíveis na sua academia. Padrão: 2,5 kg. Ajuste conforme o equipamento; o app calcula a redução de aproximadamente 20%.</p><label>Menor incremento de carga (kg)<select id="dropStep" onchange="setDropStep(this.value)">${[2.5,5,1,0.5,2].map(x=>`<option value="${x}" ${(Number(data.dropStep)||2.5)===x?'selected':''}>${String(x).replace('.',',')} kg</option>`).join('')}</select></label>`)+card('Backup local',`<p class="hint">O histórico fica salvo neste navegador/aparelho. Para não perder registros quando limpar dados ou trocar de celular, exporte um backup regularmente.</p><button onclick="exportData()">1. Baixar backup JSON</button><p class="sub">Guarde o arquivo em local seguro; ele contém seus dados pessoais de saúde.</p><label>2. Restaurar um backup<input id="importFile" type="file" accept="application/json,.json" onchange="importData(this)"></label>`)+card('Sobre o aplicativo',`<p class="sub">Versão instalável PWA 1.0, sem servidor nem login. Não é diagnóstico ou prescrição médica. O aplicativo funciona offline depois de aberto; para instalação como PWA precisa ser servido em HTTPS ou localhost. Para APK, é necessária compilação de um projeto Android.</p>`)}function setDropStep(x){data.dropStep=Number(x)||2.5;save();show('Incremento atualizado')}function saveSettings(){let name=document.getElementById('userName').value.trim().slice(0,40)||'César',s=Number(document.getElementById('starting').value),t=Number(document.getElementById('target').value),w=Number(document.getElementById('startingWaist').value),d=document.getElementById('targetDate').value;if(!(s>30&&s<400&&t>30&&t<s&&w>40&&w<250&&d)){show('Verifique metas e medidas');return}Object.assign(data,{userName:name,startWeight:s,targetWeight:t,waist:w,targetDate:d});save();render();show('Metas salvas')}function toggleSupplement(id,on){data.supplements.find(s=>s.id===id).enabled=on;save()}function exportData(){let blob=new Blob([JSON.stringify({app:'Projeto80',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='projeto80-backup-'+iso(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}async function importData(el){try{let txt=await el.files[0].text(),obj=JSON.parse(txt);if(obj.app!=='Projeto80'||!obj.data||!Array.isArray(obj.data.weights)||!Array.isArray(obj.data.supplements))throw Error('Arquivo incompatível');if(!confirm('Substituir todos os dados atuais pelo backup selecionado?'))return;data={...structuredClone(initial),...obj.data};migrateSupplements();save();render();show('Backup restaurado')}catch(e){show('Não foi possível restaurar este arquivo')}}render();
+</script><script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script></body></html>
